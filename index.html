@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0e17">
+  <meta name="description" content="Sincronía Podcast - Conversaciones sobre desarrollo web, arquitectura de software, JavaScript y el futuro de la tecnología.">
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sincronía | Podcast de Tecnología y Desarrollo Web">
+  <meta property="og:description" content="Episodios sobre frontend moderno, arquitectura web y JavaScript vanilla.">
+  <meta property="og:image" content="cover.png">
+
+  <title>Vengan De a Uno | Podcast - Temporada 3</title>
+  <link rel="icon" type="image/svg+xml" href="cover.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip Link para accesibilidad -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="podcast-header" role="banner">
+    <div class="container header-container">
+      <div class="cover-wrapper">
+        <img 
+          src="cover.png" 
+          alt="Portada oficial del podcast Vengan De a Uno" 
+          class="podcast-cover" 
+          width="240" 
+          height="240"
+          onerror="this.onerror=null; this.src='cover.svg';"
+          loading="eager"
+        >
+        <span class="cover-glow" aria-hidden="true"></span>
+      </div>
+
+      <div class="podcast-info">
+        <div class="badge-tag">Temporada 3 • 2017</div>
+        <h1 class="podcast-title">Vengan De a Uno</h1>
+        <p class="podcast-subtitle">Archivo historico del programa Vengan De a Uno</p>
+        <p class="podcast-description">
+          Vengan De a Uno es un podcast argentino de fútbol y actualidad que está al aire desde 2015. Se caracteriza por abordar los temas con ironía, humor negro y sátira.
+        </p>
+
+        <!-- Plataformas de suscripción -->
+        <nav class="platform-links" aria-label="Redes sociales de Vengan De a Uno">
+          <a href="https://www.instagram.com/venganuno/" target="_blank" rel="noopener noreferrer" class="platform-chip" title="Instagram de Vengan De a Uno">
+            <svg class="chip-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a href="https://x.com/venganuno" target="_blank" rel="noopener noreferrer" class="platform-chip" title="Twitter / X de Vengan De a Uno">
+            <svg class="chip-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+            </svg>
+            <span>Twitter</span>
+          </a>
+
+          <a href="https://www.youtube.com/@VenganUno" target="_blank" rel="noopener noreferrer" class="platform-chip" title="Canal de YouTube de Vengan De a Uno">
+            <svg class="chip-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+            </svg>
+            <span>YouTube</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- Barra de Filtros, Búsqueda y Orden -->
+    <section class="controls-panel" aria-label="Controles de búsqueda y filtros">
+      <div class="search-box">
+        <label for="search-input" class="visually-hidden">Buscar episodios por título o descripción</label>
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input 
+          type="search" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Buscar episodios por título, tema o palabra clave..." 
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="search-clear-btn" class="search-clear-btn hidden" aria-label="Borrar búsqueda">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" id="sort-toggle-btn" class="btn btn-secondary sort-btn" aria-label="Cambiar orden de episodios">
+          <svg class="sort-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18M6 12h12m-9 6h6"/>
+          </svg>
+          <span id="sort-label">Más recientes</span>
+        </button>
+        <div id="episodes-count" class="episodes-count" aria-live="polite">Cargando episodios...</div>
+      </div>
+    </section>
+
+    <!-- Lista de Episodios -->
+    <section class="episodes-section" aria-label="Lista de episodios">
+      <div id="episodes-list" class="episodes-list">
+        <!-- Renderizado dinámico desde app.js -->
+        <div class="skeleton-loader" aria-hidden="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+
+      <!-- Estado vacío cuando no hay resultados -->
+      <div id="empty-state" class="empty-state hidden" role="status">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <h3>No se encontraron episodios</h3>
+        <p>Intenta con otras palabras clave o restablece la búsqueda.</p>
+        <button type="button" id="reset-search-btn" class="btn btn-secondary">Limpiar búsqueda</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Player -->
+  <aside id="bottom-player" class="bottom-player hidden" role="region" aria-label="Reproductor de audio en vivo">
+    <!-- Indicador visual de estado de buffering/carga -->
+    <div id="player-loading-indicator" class="player-loading-bar hidden" role="status">
+      <span class="loading-pulse"></span>
+      <span class="loading-text">Cargando audio...</span>
+    </div>
+
+    <div class="container player-container">
+      <!-- Info del episodio actual -->
+      <div class="player-track-info">
+        <div class="player-cover-thumbnail">
+          <img src="cover.png" alt="" width="48" height="48" onerror="this.onerror=null; this.src='cover.svg';" aria-hidden="true">
+          <div id="playing-wave-indicator" class="mini-equalizer hidden" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="player-text">
+          <span id="player-track-episode" class="player-episode-badge">EP --</span>
+          <h2 id="player-track-title" class="player-title">Selecciona un episodio</h2>
+        </div>
+      </div>
+
+      <!-- Controles de Reproducción y Scrubbing -->
+      <div class="player-center-controls">
+        <div class="player-buttons">
+          <button type="button" id="player-rewind-btn" class="player-btn control-secondary" title="Retroceder 15 segundos" aria-label="Retroceder 15 segundos">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 4v6h6"></path>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span class="btn-subtext">15s</span>
+          </button>
+
+          <button type="button" id="player-play-pause-btn" class="player-btn control-play" title="Reproducir o pausar" aria-label="Reproducir">
+            <!-- Icono Play -->
+            <svg id="icon-play" class="control-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <!-- Icono Pause -->
+            <svg id="icon-pause" class="control-icon hidden" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+          </button>
+
+          <button type="button" id="player-forward-btn" class="player-btn control-secondary" title="Adelantar 30 segundos" aria-label="Adelantar 30 segundos">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 4v6h-6"></path>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span class="btn-subtext">30s</span>
+          </button>
+        </div>
+
+        <!-- Barra de progreso interactiva (Scrubbing) -->
+        <div class="player-timeline">
+          <span id="player-time-current" class="time-display" aria-label="Tiempo transcurrido">00:00</span>
+          <div class="progress-wrapper">
+            <input 
+              type="range" 
+              id="player-progress" 
+              class="scrubber-range" 
+              min="0" 
+              max="100" 
+              value="0" 
+              step="0.1" 
+              aria-label="Barra de progreso del episodio"
+            >
+          </div>
+          <span id="player-time-total" class="time-display" aria-label="Duración total">00:00</span>
+        </div>
+      </div>
+
+      <!-- Controles de volumen y utilidades -->
+      <div class="player-side-controls">
+        <div class="volume-container">
+          <button type="button" id="player-mute-btn" class="player-btn control-mini" title="Silenciar / Activar sonido" aria-label="Silenciar">
+            <svg id="icon-volume-high" class="vol-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="icon-volume-muted" class="vol-icon hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <input 
+            type="range" 
+            id="player-volume" 
+            class="volume-range" 
+            min="0" 
+            max="1" 
+            step="0.05" 
+            value="1" 
+            aria-label="Control de volumen"
+          >
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Contenedor Toast para avisos visuales accesibles -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Audio nativo invisible gestionado desde app.js -->
+  <audio id="native-audio" preload="metadata"></audio>
+
+  <!-- Datos embebidos como fallback offline / apertura local con doble click (file://) -->
+  <script id="initial-episodes" type="application/json">
+[
+  {
+    "id": "ep-3x21",
+    "numero": "3x21",
+    "titulo": "Último Programa del 2017",
+    "fecha": "2017-12-18",
+    "duracion": "33:45",
+    "descripcion": "Así pasó el último programa del 2017. Imaginate que casi no laburamos en todo el año, no nos vamos a poner un lunes 25 o el Lunes 1. Prometemos volver en 2018 con mucho más fútbol y mucho más humo.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Ultimo%20Programa%20del%202017%203x21%20%28181217%29.mp3"
+  },
+  {
+    "id": "ep-3x20",
+    "numero": "3x20",
+    "titulo": "Crespo come banco en las orgías",
+    "fecha": "2017-12-05",
+    "duracion": "39:42",
+    "descripcion": "En esta emisión: + Como siempre el análisis de la fecha. + Los tips y secretos para ganarle a los rivales de Argentina en el mundial. + Un tinder politizado. + El instagram de cacas + Y mucho mucho más.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Crespo%20come%20banco%20en%20las%20orgias%203x20%20R%20%28041217%29.mp3"
+  },
+  {
+    "id": "ep-3x19",
+    "numero": "3x19",
+    "titulo": "Prefiero escuchar Vengan De a Uno que ganar el clásico",
+    "fecha": "2017-11-27",
+    "duracion": "40:30",
+    "descripcion": "En esta emisión: + El clásico de Avellaneda y la renuncia de Cocca. + Futbolistas que se pasaron al rock. + Presentamos el Instagram de cacas de Medina. + Y mucho mucho más.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Prefiero%20escuchar%20Vengan%20De%20a%20Uno%20que%20ganar%20el%20clasico%20%203x19%20R%20%28271117%29.mp3"
+  },
+  {
+    "id": "ep-3x18",
+    "numero": "3x18",
+    "titulo": "La bolilla caliente",
+    "fecha": "2017-11-20",
+    "duracion": "48:00",
+    "descripcion": "En esta emisión: + El repaso de la fecha 9 del fútbol argentino, el fifagate. + Simulamos el sorteo del mundial. + Repasamos las rachas de invictos del fútbol mundial. + Elegimos el 11 ideal de violines y abusadores del mundo del rock.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20bolilla%20caliente%20%203x18%20R%20%28201117%29.mp3"
+  },
+  {
+    "id": "ep-3x17",
+    "numero": "3x17",
+    "titulo": "Vengan Vuelve",
+    "fecha": "2017-10-30",
+    "duracion": "55:02",
+    "descripcion": "En esta emisión: + Volvimos luego de algún tiempo, y repasamos noticias que pasaron durante este último tiempo. Maldonado, AFA, La selección, Iorio, Diegote, Ari Paluch, etc.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Vengan%20Vuelve%20%203x17%20R%20%28301017%29.mp3"
+  },
+  {
+    "id": "ep-3x16",
+    "numero": "3x16",
+    "titulo": "Ecuador v. Argentina: Fight!",
+    "fecha": "2017-10-10",
+    "duracion": "59:22",
+    "descripcion": "¡Vivimos el partido definitivo! Ecuador v. Argentina. Si la selección perdía, quedaba fuera del mundial, pero lo ganamos, y así seguimos el minuto a minuto.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Ecuador%20V%20Argentina%20Fight%203x16%20%28101017%29.mp3"
+  },
+  {
+    "id": "ep-3x15",
+    "numero": "3x15",
+    "titulo": "El episodio perdido",
+    "fecha": "2017-07-24",
+    "duracion": "36:45",
+    "descripcion": "Un lost media encontrado en lo más recóndito de los archivos de Vengan De a Uno.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/El%20episodio%20perdido%203x15%20R%20%28240717%29.mp3"
+  },
+  {
+    "id": "ep-3x14",
+    "numero": "3x14",
+    "titulo": "Vengan of thrones",
+    "fecha": "2017-07-17",
+    "duracion": "43:33",
+    "descripcion": "En este episodio: La definición de Estudiantes-Comu. Noticias de actualidad: Latorre, Maradona DT, Sol Pérez y Dani Alves. Qué hacer y qué no hacer en un trío.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Vengan%20of%20thrones%203x14%20R%20%28140717%29.mp3"
+  },
+  {
+    "id": "ep-3x13",
+    "numero": "3x13",
+    "titulo": "Tota Santillán superstar",
+    "fecha": "2017-07-10",
+    "duracion": "39:38",
+    "descripcion": "En esta emisión: + Repasamos todo lo que pasó con La Tota Santillán. + Ping Pong por la actualidad futbolística. + Llamamos a la AFA una vez más...",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Tota%20Santillan%20superstar%20%203x13%20R%20%28100717%29.mp3"
+  },
+  {
+    "id": "ep-3x12",
+    "numero": "3x12",
+    "titulo": "Maradona, Rusia, los telos y Messi",
+    "fecha": "2017-07-03",
+    "duracion": "47:11",
+    "descripcion": "En esta emisión: + El exorcismo de una lesbiana en Salta y la caída de los hoteles alojamiento. + El casamiento de Messi. + Maradona en Rusia, el acoso sexual y la polémica.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Maradona%2C%20Rusia%2C%20los%20telos%20y%20Messi%203x12%20R%20%28030717%29.mp3"
+  },
+  {
+    "id": "ep-3x11",
+    "numero": "3x11",
+    "titulo": "Huracán casi se va a la B, y a Iorio y al Diego no se les entiende nada",
+    "fecha": "2017-06-28",
+    "duracion": "42:33",
+    "descripcion": "En esta emisión: + En vivo escuchamos y vemos el casi descenso de Huracán. + Levantamos de Vorterix Bahía Blanca una nota a Ricardo Iorio. + Levantamos la nota que Novaresio le realizó a un polémico Maradona.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Huracan%20casi%20se%20va%20a%20la%20B%2C%20y%20a%20Iorio%20y%20al%20Diego%20no%20se%20les%20entiende%20nada%203x11%20R%20%28260617%29.mp3"
+  },
+  {
+    "id": "ep-3x10",
+    "numero": "3x10",
+    "titulo": "Latorre y Adam West",
+    "fecha": "2017-06-19",
+    "duracion": "44:17",
+    "descripcion": "Hablamos sobre el caso Latorre & la puntita. Además levantamos las declaraciones de Maradona, que le pegó a todos. Y a causa de la muerte de Adam West, repasamos polémicos audios de la serie de Batman de los 60.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Latorre%20y%20Adam%20West%20%203x10%20R%20%28190617%29.mp3"
+  },
+  {
+    "id": "ep-3x09",
+    "numero": "3x09",
+    "titulo": "Llamamos a la morgue",
+    "fecha": "2017-06-12",
+    "duracion": "36:24",
+    "descripcion": "+ Llamamos a la morgue para pedir turno para el conductor. + Hablamos de la Selección y la Copa Argentina. + Simulamos el comienzo del programa luego de grandes tragedias.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Llamamos%20a%20la%20morgue%20%203x09%20%28120617%29.mp3"
+  },
+  {
+    "id": "ep-3x08",
+    "numero": "3x08",
+    "titulo": "La carrera de Totti",
+    "fecha": "2017-05-31",
+    "duracion": "45:03",
+    "descripcion": "En esta emisión: + Repasamos la carrera de Francesco Totti. + Debatimos sobre las polémicas en la recta final del campeonato. + Y para abrir el programa, algunas noticias con resultados sexuales.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20carrera%20de%20Totti%203x08%20%28290517%29.mp3"
+  },
+  {
+    "id": "ep-3x07",
+    "numero": "3x07",
+    "titulo": "Este episodio no tuvo producción",
+    "fecha": "2017-05-22",
+    "duracion": "45:35",
+    "descripcion": "En el programa de hoy, hablamos un poquito de la fecha, de asados, de caca, llamamos a Casa Rosada y vivimos en vivo el partido de River y Gimnasia y la clasificación de los San Antonio Spurs.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Este%20episodio%20no%20tuvo%20produccion%203x07%20R%20%28220517%29.mp3"
+  },
+  {
+    "id": "ep-3x06",
+    "numero": "3x06",
+    "titulo": "Vélez, teléfono",
+    "fecha": "2017-05-15",
+    "duracion": "49:24",
+    "descripcion": "En esta emisión: - Llamamos a Vélez, y consultamos por Cubero. - Repasamos la fecha de los clásicos. - Buscamos en el Tinder Político algún match para los pibes. - Estereotipos del hincha de Boca y del hincha de River.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Velez%2C%20telefono%203x06%20R%28150517%29.mp3"
+  },
+  {
+    "id": "ep-3x05",
+    "numero": "3x05",
+    "titulo": "Tinder, estereotipos y polémica en el bar",
+    "fecha": "2017-05-08",
+    "duracion": "41:57",
+    "descripcion": "Con el objetivo de sacar a la luz contradicciones de la clase política y la sociedad misma mediante la ironía y el humor negro. No todo lo que te contemos acá será cierto, y no todo lo que escuches en los grandes medios es real. Señoras y señores, si tienen huevos... Vengan De a Uno.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Tinder%20estereotipos%20y%20polemica%20en%20el%20bar%203x05%20R%20%28080517%29.mp3"
+  },
+  {
+    "id": "ep-3x03",
+    "numero": "3x03",
+    "titulo": "La Mona & La semana santa",
+    "fecha": "2017-04-17",
+    "duracion": "52:07",
+    "descripcion": "+ Las canciones de Mauro Lecornel. + La pelea de Shakira y Antonella. + ¿Qué pasó en semana santa? Te lo contamos acá.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20Mona%20%26%20La%20semana%20santa%203x03%20R%20%28170417%29.mp3"
+  },
+  {
+    "id": "ep-3x02",
+    "numero": "3x02",
+    "titulo": "La AFA & El Fiscal",
+    "fecha": "2017-04-10",
+    "duracion": "43:31",
+    "descripcion": "+ Toda la actualidad de la AFA y los cambios de DT. + La opinión especializada de la calle. + Toda la verdad sobre el Fiscal Nisman y su misteriosa muerte.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20AFA%20%26%20el%20Fiscal%203x02%20R%20%28100417%29.mp3"
+  },
+  {
+    "id": "ep-3x01",
+    "numero": "3x01",
+    "titulo": "Macrismo Mágico",
+    "fecha": "2017-04-03",
+    "duracion": "46:24",
+    "descripcion": "Primer programa del año, donde presentamos la situación actual del país. + Características del presidente. + La opinión especializada de la calle. + La opinión de la gente en las redes sociales. + Y además elegimos al soldado perfecto para este nuevo mundo que nos rodea.",
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Macrismo%20Magico%203x01R%20%28030417%29.mp3"
+  }
+]
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html>
