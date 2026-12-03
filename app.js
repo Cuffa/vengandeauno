@@ -48,6 +48,7 @@
     // Sticky Player
     dom.bottomPlayer = document.getElementById('bottom-player');
     dom.playerLoadingIndicator = document.getElementById('player-loading-indicator');
+    dom.playerCoverImg = document.getElementById('player-cover-img');
     dom.playerTrackEpisode = document.getElementById('player-track-episode');
     dom.playerTrackTitle = document.getElementById('player-track-title');
     dom.playingWaveIndicator = document.getElementById('playing-wave-indicator');
@@ -279,13 +280,28 @@
       const isCurrent = state.currentEpisode && state.currentEpisode.id === ep.id;
       const isCurrentlyPlaying = isCurrent && state.isPlaying;
 
+      const hasCover = Boolean(ep.portada);
       const card = document.createElement('article');
-      card.className = `episode-card ${isCurrent ? 'is-active' : ''} ${isCurrentlyPlaying ? 'is-playing' : ''}`;
+      card.className = `episode-card ${hasCover ? 'has-cover' : ''} ${isCurrent ? 'is-active' : ''} ${isCurrentlyPlaying ? 'is-playing' : ''}`;
       card.id = `card-${ep.id}`;
       card.dataset.id = ep.id;
       card.dataset.numero = ep.numero;
 
-      card.innerHTML = `
+      const coverMarkup = hasCover
+        ? `<div class="episode-cover-wrapper">
+             <img 
+               src="${ep.portada}" 
+               alt="Portada del episodio ${ep.numero}: ${ep.titulo}" 
+               class="episode-cover" 
+               width="170" 
+               height="170" 
+               loading="lazy"
+               onerror="this.parentElement.style.display='none'"
+             >
+           </div>`
+        : '';
+
+      const bodyContent = `
         <div class="card-meta-row">
           <div class="meta-badges">
             <span class="episode-badge-number">EP ${ep.numero}</span>
@@ -345,6 +361,10 @@
         </div>
       `;
 
+      card.innerHTML = hasCover
+        ? `${coverMarkup}<div class="episode-card-body">${bodyContent}</div>`
+        : bodyContent;
+
       fragment.appendChild(card);
     });
 
@@ -392,6 +412,10 @@
     state.currentEpisode = episode;
 
     // Actualizar UI del Sticky Player
+    const epCover = episode.portada || COVER_ART_URL;
+    if (dom.playerCoverImg) {
+      dom.playerCoverImg.src = epCover;
+    }
     dom.playerTrackEpisode.textContent = `EP ${episode.numero}`;
     dom.playerTrackTitle.textContent = episode.titulo;
     dom.playerTrackTitle.title = episode.titulo;
@@ -533,15 +557,17 @@
     if (!('mediaSession' in navigator)) return;
 
     try {
+      const artSrc = episode.portada || COVER_ART_URL;
+      const artType = artSrc.endsWith('.webp') ? 'image/webp' : 'image/png';
       navigator.mediaSession.metadata = new MediaMetadata({
         title: episode.titulo,
         artist: PODCAST_NAME,
         album: `Episodio ${episode.numero}`,
         artwork: [
-          { src: COVER_ART_URL, sizes: '96x96', type: 'image/png' },
-          { src: COVER_ART_URL, sizes: '128x128', type: 'image/png' },
-          { src: COVER_ART_URL, sizes: '256x256', type: 'image/png' },
-          { src: COVER_ART_URL, sizes: '512x512', type: 'image/png' }
+          { src: artSrc, sizes: '96x96', type: artType },
+          { src: artSrc, sizes: '128x128', type: artType },
+          { src: artSrc, sizes: '256x256', type: artType },
+          { src: artSrc, sizes: '512x512', type: artType }
         ]
       });
 
