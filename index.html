@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0c0e17">
-  <meta name="description" content="Sincronía Podcast - Conversaciones sobre desarrollo web, arquitectura de software, JavaScript y el futuro de la tecnología.">
+  <meta name="description" content="Vengan De a Uno - Archivo histórico del podcast argentino de fútbol, humor negro y actualidad.">
 
   <!-- Open Graph / Redes Sociales -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sincronía | Podcast de Tecnología y Desarrollo Web">
-  <meta property="og:description" content="Episodios sobre frontend moderno, arquitectura web y JavaScript vanilla.">
+  <meta property="og:title" content="Vengan De a Uno | Archivo de Podcast">
+  <meta property="og:description" content="Archivo histórico del programa Vengan De a Uno. Temporadas completas para escuchar en línea.">
   <meta property="og:image" content="cover.png">
 
-  <title>Vengan De a Uno | Podcast - Temporada 3</title>
+  <title>Vengan De a Uno | Archivo de Podcast</title>
   <link rel="icon" type="image/svg+xml" href="cover.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -36,11 +36,11 @@
       </div>
 
       <div class="podcast-info">
-        <div class="badge-tag">Temporada 3 • 2017</div>
+        <div class="badge-tag">Archivo historico</div>
         <h1 class="podcast-title">Vengan De a Uno</h1>
-        <p class="podcast-subtitle">Archivo historico del programa Vengan De a Uno</p>
+        <p class="podcast-subtitle">Tu consumo problemático de la semana</p>
         <p class="podcast-description">
-          Vengan De a Uno es un podcast argentino de fútbol y actualidad que está al aire desde 2015. Se caracteriza por abordar los temas con ironía, humor negro y sátira.
+          VD1 es un podcast argentino de fútbol y actualidad que está al aire desde 2015. Se caracteriza por abordar los temas con ironía, humor negro y sátira.
         </p>
 
         <!-- Plataformas de suscripción -->
@@ -72,9 +72,50 @@
     </div>
   </header>
 
+  <!-- Navegación de pestañas principales -->
+  <nav class="main-tabs-nav" aria-label="Navegación principal de secciones">
+    <div class="container tabs-container" role="tablist">
+      <button 
+        type="button" 
+        class="tab-btn is-active" 
+        id="tab-btn-episodios" 
+        data-tab="episodios" 
+        role="tab" 
+        aria-selected="true" 
+        aria-controls="view-episodios"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="2"></circle>
+          <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+        </svg>
+        <span>Episodios</span>
+      </button>
+
+      <button 
+        type="button" 
+        class="tab-btn" 
+        id="tab-btn-about" 
+        data-tab="about" 
+        role="tab" 
+        aria-selected="false" 
+        aria-controls="view-about"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Quiénes somos</span>
+      </button>
+    </div>
+  </nav>
+
   <main id="main-content" class="container main-content">
-    <!-- Barra de Filtros, Búsqueda y Orden -->
-    <section class="controls-panel" aria-label="Controles de búsqueda y filtros">
+    <!-- VISTA 1: EPISODIOS -->
+    <div id="view-episodios" class="tab-view is-active" role="tabpanel" aria-labelledby="tab-btn-episodios">
+      <!-- Barra de Filtros, Búsqueda y Orden -->
+      <section class="controls-panel" aria-label="Controles de búsqueda y filtros">
       <div class="search-box">
         <label for="search-input" class="visually-hidden">Buscar episodios por título o descripción</label>
         <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -98,12 +139,26 @@
       </div>
 
       <div class="filter-actions">
-        <button type="button" id="sort-toggle-btn" class="btn btn-secondary sort-btn" aria-label="Cambiar orden de episodios">
-          <svg class="sort-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 6h18M6 12h12m-9 6h6"/>
-          </svg>
-          <span id="sort-label">Más recientes</span>
-        </button>
+        <div class="filter-controls-group">
+          <div class="season-select-wrapper">
+            <label for="season-select" class="visually-hidden">Seleccionar temporada</label>
+            <select id="season-select" class="season-select" aria-label="Seleccionar temporada">
+              <option value="8">Temporada 8 (2022)</option>
+              <option value="3">Temporada 3 (2017)</option>
+              <option value="all">Todas las temporadas</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+
+          <button type="button" id="sort-toggle-btn" class="btn btn-secondary sort-btn" aria-label="Cambiar orden de episodios">
+            <svg class="sort-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18M6 12h12m-9 6h6"/>
+            </svg>
+            <span id="sort-label">Más antiguos</span>
+          </button>
+        </div>
         <div id="episodes-count" class="episodes-count" aria-live="polite">Cargando episodios...</div>
       </div>
     </section>
@@ -129,6 +184,92 @@
         <button type="button" id="reset-search-btn" class="btn btn-secondary">Limpiar búsqueda</button>
       </div>
     </section>
+    </div>
+
+    <!-- VISTA 2: QUIÉNES SOMOS -->
+    <div id="view-about" class="tab-view hidden" role="tabpanel" aria-labelledby="tab-btn-about">
+      <section class="about-section" aria-label="Información sobre Vengan De a Uno">
+        <div class="about-grid">
+          <!-- Columna Izquierda: Información Editorial -->
+          <div class="about-content">
+            <div class="about-badge">Brand Book • Historia</div>
+            <h2 class="about-title">QUIÉNES<br>SOMOS</h2>
+            
+            <div class="about-text-group">
+              <p class="about-paragraph highlight">
+                <strong>Vengan De a Uno</strong> sale al aire por primera vez el <strong>05/05/2015</strong> como programa de radio. Funciona como podcast de 2017 a 2022 y a partir de 2023 pasa a ser un programa de streaming.
+              </p>
+              <p class="about-paragraph">
+                Con el fútbol como eje principal, también toca temas de actualidad, humor negro, análisis sin filtro y debates apasionados sobre la cultura popular argentina.
+              </p>
+            </div>
+
+            <div class="about-timeline">
+              <div class="timeline-item">
+                <span class="timeline-year">2015</span>
+                <span class="timeline-desc">Inicios en Radio</span>
+              </div>
+              <div class="timeline-divider" aria-hidden="true"></div>
+              <div class="timeline-item">
+                <span class="timeline-year">2017-2022</span>
+                <span class="timeline-desc">Etapa Podcast</span>
+              </div>
+              <div class="timeline-divider" aria-hidden="true"></div>
+              <div class="timeline-item">
+                <span class="timeline-year">2023+</span>
+                <span class="timeline-desc">Streaming</span>
+              </div>
+            </div>
+
+            <a href="https://www.instagram.com/venganuno/" target="_blank" rel="noopener noreferrer" class="about-handle-chip">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>@venganuno</span>
+            </a>
+          </div>
+
+          <!-- Columna Derecha: Galería de Fotos Históricas -->
+          <div class="about-gallery">
+            <figure class="gallery-card">
+              <div class="gallery-image-wrapper">
+                <img 
+                  src="quienes-somos-radio.jpg" 
+                  alt="Equipo de Vengan De a Uno en el estudio de radio en sus inicios (2015)" 
+                  width="512" 
+                  height="286"
+                  loading="lazy"
+                  class="gallery-image"
+                >
+              </div>
+              <figcaption class="gallery-caption">
+                <span class="caption-tag">Radio</span>
+                <span class="caption-text">El comienzo en los estudios de radio (05/05/2015)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-image-wrapper">
+                <img 
+                  src="quienes-somos-streaming.jpg" 
+                  alt="Equipo de Vengan De a Uno en el estudio de streaming (2023)" 
+                  width="512" 
+                  height="286"
+                  loading="lazy"
+                  class="gallery-image"
+                >
+              </div>
+              <figcaption class="gallery-caption">
+                <span class="caption-tag live">Streaming</span>
+                <span class="caption-text">La nueva era de streaming y actualidad</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Sticky Bottom Player -->
@@ -244,13 +385,154 @@
   <script id="initial-episodes" type="application/json">
 [
   {
+    "id": "ep-8x14",
+    "temporada": 8,
+    "numero": "8x14",
+    "titulo": "Premios Vengan 2022",
+    "fecha": "2023-01-10",
+    "duracion": "53:58",
+    "descripcion": "Dijimos que esto se terminaba, pero los campeones del mundo graban cuando quieren. ⭐⭐⭐ Les debíamos los premios 2022, los premios Vengan De a Uno, sí, como todos los años. 🏆",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/14.Vengan%20De%20a%20Uno%208x14%20100123%20Premios%20Vengan%202022.mp3"
+  },
+  {
+    "id": "ep-8x13",
+    "temporada": 8,
+    "numero": "8x13",
+    "titulo": "Argentina campeón del mundo, Vengan De a Uno",
+    "fecha": "2022-12-20",
+    "duracion": "52:21",
+    "descripcion": "Luego de 8 años de programa lo logramos, somos campeones del mundo, Argentina le ganó la final a Francia y se llevó LA COPA. 🏆 Messi es campeón del mundo, sumamos una estrella más, y así cerramos el ciclo. ⭐⭐⭐ ¿ÚLTIMO PROGRAMA DE LA HISTORIA de Vengan De a Uno? 🤔 De ser así, les queremos agradecer a todas las personas que nos escucharon durante estos ocho años, fue todo de ustedes. 🙌",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/13.Vengan%20De%20a%20Uno%208x13%20201222%20Argentina%20campe%C3%B3n%20del%20mundo%20Vengan%20De%20a%20Uno.mp3"
+  },
+  {
+    "id": "ep-8x12",
+    "temporada": 8,
+    "numero": "8x12",
+    "titulo": "Estamos en la final del mundial, bobo",
+    "fecha": "2022-12-13",
+    "duracion": "44:53",
+    "descripcion": "Con toda la épica encima, Argentina es finalista de la Copa del Mundo. 🏆 Le ganamos a los polacos, le ganamos a Australia y llegó Países Bajos, HOLANDA, que lo dejamos afuera, como ya es costumbre. Chau Van Gaal, seguí participando. 👋 Escuchamos todos los audios épicos de ese día, ¿QUÉ MIRÁS BOBO? Y después dejamos afuera a Croacia, y estamos en la final, sí, en la final de la copa.",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/12.Vengan%20De%20a%20Uno%208x12%20131222%20Estamos%20en%20la%20final%20del%20mundial%20bobo.mp3"
+  },
+  {
+    "id": "ep-8x11",
+    "temporada": 8,
+    "numero": "8x11",
+    "titulo": "Pinche Argentina",
+    "fecha": "2022-11-29",
+    "duracion": "47:14",
+    "descripcion": "Programa grabado luego de la victoria Argentina frente a México y antes del partido contra Polonia. 👊 Tiramos todas las verdades sobre la mesa. Vemos qué pasó con el Tata Martino, y qué pasó con el boxeador Canelo y su enojo con Messi. 🥊 De la mano de Menotti y Maradona, le contestamos a algunos periodistas, y para cerrar revelamos la verdad sobre la selección de Japón y sus referencias al bilardismo en el anime. ⚽",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/11.Vengan%20De%20a%20Uno%208x11%20291122%20Pinche%20Argentina.mp3"
+  },
+  {
+    "id": "ep-8x10",
+    "temporada": 8,
+    "numero": "8x10",
+    "titulo": "Perdimos con Arabia",
+    "fecha": "2022-11-22",
+    "duracion": "47:48",
+    "descripcion": "Debut mundialista de Argentina. 🇦🇷 En un papelón histórico, perdimos con Arabia Saudita. 🇸🇦 El siguiente es el programa que grabamos horas después de la tragedia. 🎙️",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/10.Vengan%20De%20a%20Uno%208x10%20221122%20Perdimos%20con%20Arabia.mp3"
+  },
+  {
+    "id": "ep-8x09",
+    "temporada": 8,
+    "numero": "8x09",
+    "titulo": "Sobre las cartas la Messi 🃏",
+    "fecha": "2022-11-15",
+    "duracion": "49:20",
+    "descripcion": "El último programa antes del mundial. 🌎 Te contamos qué significan las cartas que sacaron los jugadores de la selección en el documental de Netflix. 🃏 Macri dijo que Alemania es una raza superior, pero nosotros explicamos por qué no lo es. 🇩🇪 Traemos las últimas novedades de la previa al mundial, el plan de Neymar para llegar bien a la copa 💅 y recordamos el trofeo internacional que ganó Racing de Córdoba en 1981. 🏆",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/09.Vengan%20De%20a%20Uno%208x09%20151122%20Sobre%20las%20cartas%20la%20Messi.mp3"
+  },
+  {
+    "id": "ep-8x08",
+    "temporada": 8,
+    "numero": "8x08",
+    "titulo": "El día del abandono",
+    "fecha": "2022-11-08",
+    "duracion": "45:15",
+    "descripcion": "Se definió la final del Trofeo de Campeones y Boca se quedó con 6 jugadores. Eso nos llevó a recordar el histórico 4 a 0 de Central a Newell's. 🏟 Escuchamos algunas canciones de fútbol, principalmente de Instituto de Córdoba. 🎶 Nos preguntamos: ¿La arenga de Messi en el documental de Netflix estuvo guionada? 📺 ¿Hay polémica con la yerba que consume la selección? 🧉 Le preguntamos a la gente gusto a qué tiene el helado de la Scaloneta. 🍦",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/08.Vengan%20De%20a%20Uno%208x08%20081122%20El%20d%C3%ADa%20del%20abandono.mp3"
+  },
+  {
+    "id": "ep-8x07",
+    "temporada": 8,
+    "numero": "8x07",
+    "titulo": "INADI ALERT",
+    "fecha": "2022-11-01",
+    "duracion": "49:57",
+    "descripcion": "Cada vez más cerca del mundial, ya tenemos manual del INADI para periodistas, para que nadie haga cagadas en la copa del mundo. 🏆 Y aprovechando esa excusa recordamos los mejores relatos de Marcelo Araujo. El fin de semana estuvo lleno de campeones y repasamos uno por uno, con Patronato como estrella principal. ⭐ Recordamos al Diegote en su cumple 🎂 y blanqueamos los boicots a la próxima copa del mundo.",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/07.Vengan%20De%20a%20Uno%208x07%20011122%20INADI%20ALERT.mp3"
+  },
+  {
+    "id": "ep-8x06",
+    "temporada": 8,
+    "numero": "8x06",
+    "titulo": "Copetti no se animó y Boca fue campeón",
+    "fecha": "2022-10-25",
+    "duracion": "45:19",
+    "descripcion": "Boca salió nuevamente campeón luego de la pecheada de la ❄Gagoneta.❄ Nos preguntamos: ¿Qué pasa que Boca ya no rompe el McDonald's? 🍔 ¿Copetti es un cagón? 🥚 Además recordamos la famosa patada de Eric Cantona. Y debatimos si las lesiones de los jugadores de la selección son reales o si estamos bilardeando para llegar bien al mundial. 🤔",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/06.Vengan%20De%20a%20Uno%208x06%20251022%20%20Copetti%20no%20se%20anim%C3%B3%20y%20Boca%20fue%20campe%C3%B3n.mp3"
+  },
+  {
+    "id": "ep-8x05",
+    "temporada": 8,
+    "numero": "8x05",
+    "titulo": "Viajando en un Scania con Maradona",
+    "fecha": "2022-10-18",
+    "duracion": "44:41",
+    "descripcion": "Arrancamos el episodio con el reencuentro entre Guillermo Cóppola y el camión Scania que manejaba Maradona para llegar al entrenamiento de Boca. 🚛 Te contamos cómo fue la actuación de Kuwait en el mundial de 1982. 🇰🇼 Nos preguntamos si Messi tiene los huevos para encarar el mundial como candidato. 🤔 Y proponemos ideas para el nuevo Gran Hermano.",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/05.Vengan%20De%20a%20Uno%208x05%20181022%20Viajando%20en%20un%20Scania%20con%20Maradona.mp3"
+  },
+  {
+    "id": "ep-8x04",
+    "temporada": 8,
+    "numero": "8x04",
+    "titulo": "¿En qué se parece un delfín a un puma?",
+    "fecha": "2022-10-11",
+    "duracion": "51:43",
+    "descripcion": "Luego de los incidentes en La Plata, grabamos otro episodio de Vengan De a Uno, por suerte sin policías disparándonos. 👮‍♂️ No nos gustó la mascota del mundial de Qatar, así que te traemos algunas propuestas para cambiarla. 👻 Recordamos el mundial juvenil de Qatar, sí, el que ganamos en 1995 con Juan Esnáider como figura. 🏆 Y festejamos el récord de offsides de Wanchope Ábila. 🥳",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/04.Vengan%20De%20a%20Uno%208x04%20111022%20En%20que%20se%20parece%20un%20delf%C3%ADn%20a%20un%20puma.mp3"
+  },
+  {
+    "id": "ep-8x03",
+    "temporada": 8,
+    "numero": "8x03",
+    "titulo": "La temporada del mundial",
+    "fecha": "2022-10-04",
+    "duracion": "43:12",
+    "descripcion": "Volvimos para ver la copa. Hablamos del algoritmo que predice quién será el próximo campeón del mundo, hablamos de las selecciones que juegan el mundial, y también de Chile. Te contamos la historia de Márcio Passos de Albuquerque, del 70% que sacó el nuevo presidente de Independiente y de la Copa Sudamericana que ganó Independiente del Valle.",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/03.Vengan%20De%20a%20Uno%208x03%20041022%20La%20temporada%20del%20mundial.mp3"
+  },
+  {
+    "id": "ep-8x02",
+    "temporada": 8,
+    "numero": "8x02",
+    "titulo": "No me peguen, soy Zambrano",
+    "fecha": "2022-08-16",
+    "duracion": "45:52",
+    "descripcion": "Nos cagamos a piñas en el vestuario como Benedetto y Zambrano, y salimos a grabar. 👊 A Aldosivi le quemaron los autos, y a Boca no le dieron un penal. 🔥 Mientras tanto, nosotros leímos los mejores comentarios que recibimos en YouTube y descubrimos la historia del elefante de Chacarita. 🐘 Así termina esta pretemporada. Ya estamos listos para el mundial. 🏆",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/02.Vengan%20De%20a%20Uno%208x02%20160822%20No%20me%20peguen%20soy%20Zambrano.mp3"
+  },
+  {
+    "id": "ep-8x01",
+    "temporada": 8,
+    "numero": "8x01",
+    "titulo": "Así es como se siente tu gato",
+    "fecha": "2022-08-10",
+    "duracion": "47:23",
+    "descripcion": "Pretemporada de invierno ❄ en Vengan De a Uno. Hacemos la previa a la octava temporada, la del mundial. 🏆 Arrancamos el programa con el superministro Massa y su relación con el fútbol. Nos peleamos con el Chiquito Romero y hablamos de los gatos de Julián Álvarez. 😼 Y para cerrar el programa, la historia del Christiania SC de Dinamarca y el país llamado Sealand. 🏗",
+    "audioUrl": "https://archive.org/download/14.-vengan-de-a-uno-8x-14-100123-premios-vengan-2022/01.Vengan%20De%20a%20Uno%208x01%20100822%20As%C3%AD%20es%20como%20se%20siente%20tu%20gato.mp3"
+  },
+  {
     "id": "ep-3x21",
     "numero": "3x21",
     "titulo": "Último Programa del 2017",
     "fecha": "2017-12-18",
     "duracion": "33:45",
     "descripcion": "Así pasó el último programa del 2017. Imaginate que casi no laburamos en todo el año, no nos vamos a poner un lunes 25 o el Lunes 1. Prometemos volver en 2018 con mucho más fútbol y mucho más humo.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Ultimo%20Programa%20del%202017%203x21%20%28181217%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Ultimo%20Programa%20del%202017%203x21%20%28181217%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x20",
@@ -259,7 +541,8 @@
     "fecha": "2017-12-05",
     "duracion": "39:42",
     "descripcion": "En esta emisión: + Como siempre el análisis de la fecha. + Los tips y secretos para ganarle a los rivales de Argentina en el mundial. + Un tinder politizado. + El instagram de cacas + Y mucho mucho más.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Crespo%20come%20banco%20en%20las%20orgias%203x20%20R%20%28041217%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Crespo%20come%20banco%20en%20las%20orgias%203x20%20R%20%28041217%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x19",
@@ -268,7 +551,8 @@
     "fecha": "2017-11-27",
     "duracion": "40:30",
     "descripcion": "En esta emisión: + El clásico de Avellaneda y la renuncia de Cocca. + Futbolistas que se pasaron al rock. + Presentamos el Instagram de cacas de Medina. + Y mucho mucho más.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Prefiero%20escuchar%20Vengan%20De%20a%20Uno%20que%20ganar%20el%20clasico%20%203x19%20R%20%28271117%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Prefiero%20escuchar%20Vengan%20De%20a%20Uno%20que%20ganar%20el%20clasico%20%203x19%20R%20%28271117%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x18",
@@ -277,7 +561,8 @@
     "fecha": "2017-11-20",
     "duracion": "48:00",
     "descripcion": "En esta emisión: + El repaso de la fecha 9 del fútbol argentino, el fifagate. + Simulamos el sorteo del mundial. + Repasamos las rachas de invictos del fútbol mundial. + Elegimos el 11 ideal de violines y abusadores del mundo del rock.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20bolilla%20caliente%20%203x18%20R%20%28201117%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20bolilla%20caliente%20%203x18%20R%20%28201117%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x17",
@@ -286,7 +571,8 @@
     "fecha": "2017-10-30",
     "duracion": "55:02",
     "descripcion": "En esta emisión: + Volvimos luego de algún tiempo, y repasamos noticias que pasaron durante este último tiempo. Maldonado, AFA, La selección, Iorio, Diegote, Ari Paluch, etc.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Vengan%20Vuelve%20%203x17%20R%20%28301017%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Vengan%20Vuelve%20%203x17%20R%20%28301017%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x16",
@@ -295,7 +581,8 @@
     "fecha": "2017-10-10",
     "duracion": "59:22",
     "descripcion": "¡Vivimos el partido definitivo! Ecuador v. Argentina. Si la selección perdía, quedaba fuera del mundial, pero lo ganamos, y así seguimos el minuto a minuto.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Ecuador%20V%20Argentina%20Fight%203x16%20%28101017%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Ecuador%20V%20Argentina%20Fight%203x16%20%28101017%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x15",
@@ -304,7 +591,8 @@
     "fecha": "2017-07-24",
     "duracion": "36:45",
     "descripcion": "Un lost media encontrado en lo más recóndito de los archivos de Vengan De a Uno.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/El%20episodio%20perdido%203x15%20R%20%28240717%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/El%20episodio%20perdido%203x15%20R%20%28240717%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x14",
@@ -313,7 +601,8 @@
     "fecha": "2017-07-17",
     "duracion": "43:33",
     "descripcion": "En este episodio: La definición de Estudiantes-Comu. Noticias de actualidad: Latorre, Maradona DT, Sol Pérez y Dani Alves. Qué hacer y qué no hacer en un trío.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Vengan%20of%20thrones%203x14%20R%20%28140717%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Vengan%20of%20thrones%203x14%20R%20%28140717%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x13",
@@ -322,7 +611,8 @@
     "fecha": "2017-07-10",
     "duracion": "39:38",
     "descripcion": "En esta emisión: + Repasamos todo lo que pasó con La Tota Santillán. + Ping Pong por la actualidad futbolística. + Llamamos a la AFA una vez más...",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Tota%20Santillan%20superstar%20%203x13%20R%20%28100717%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Tota%20Santillan%20superstar%20%203x13%20R%20%28100717%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x12",
@@ -331,7 +621,8 @@
     "fecha": "2017-07-03",
     "duracion": "47:11",
     "descripcion": "En esta emisión: + El exorcismo de una lesbiana en Salta y la caída de los hoteles alojamiento. + El casamiento de Messi. + Maradona en Rusia, el acoso sexual y la polémica.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Maradona%2C%20Rusia%2C%20los%20telos%20y%20Messi%203x12%20R%20%28030717%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Maradona%2C%20Rusia%2C%20los%20telos%20y%20Messi%203x12%20R%20%28030717%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x11",
@@ -340,7 +631,8 @@
     "fecha": "2017-06-28",
     "duracion": "42:33",
     "descripcion": "En esta emisión: + En vivo escuchamos y vemos el casi descenso de Huracán. + Levantamos de Vorterix Bahía Blanca una nota a Ricardo Iorio. + Levantamos la nota que Novaresio le realizó a un polémico Maradona.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Huracan%20casi%20se%20va%20a%20la%20B%2C%20y%20a%20Iorio%20y%20al%20Diego%20no%20se%20les%20entiende%20nada%203x11%20R%20%28260617%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Huracan%20casi%20se%20va%20a%20la%20B%2C%20y%20a%20Iorio%20y%20al%20Diego%20no%20se%20les%20entiende%20nada%203x11%20R%20%28260617%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x10",
@@ -349,7 +641,8 @@
     "fecha": "2017-06-19",
     "duracion": "44:17",
     "descripcion": "Hablamos sobre el caso Latorre & la puntita. Además levantamos las declaraciones de Maradona, que le pegó a todos. Y a causa de la muerte de Adam West, repasamos polémicos audios de la serie de Batman de los 60.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Latorre%20y%20Adam%20West%20%203x10%20R%20%28190617%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Latorre%20y%20Adam%20West%20%203x10%20R%20%28190617%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x09",
@@ -358,7 +651,8 @@
     "fecha": "2017-06-12",
     "duracion": "36:24",
     "descripcion": "+ Llamamos a la morgue para pedir turno para el conductor. + Hablamos de la Selección y la Copa Argentina. + Simulamos el comienzo del programa luego de grandes tragedias.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Llamamos%20a%20la%20morgue%20%203x09%20%28120617%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Llamamos%20a%20la%20morgue%20%203x09%20%28120617%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x08",
@@ -367,7 +661,8 @@
     "fecha": "2017-05-31",
     "duracion": "45:03",
     "descripcion": "En esta emisión: + Repasamos la carrera de Francesco Totti. + Debatimos sobre las polémicas en la recta final del campeonato. + Y para abrir el programa, algunas noticias con resultados sexuales.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20carrera%20de%20Totti%203x08%20%28290517%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20carrera%20de%20Totti%203x08%20%28290517%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x07",
@@ -376,7 +671,8 @@
     "fecha": "2017-05-22",
     "duracion": "45:35",
     "descripcion": "En el programa de hoy, hablamos un poquito de la fecha, de asados, de caca, llamamos a Casa Rosada y vivimos en vivo el partido de River y Gimnasia y la clasificación de los San Antonio Spurs.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Este%20episodio%20no%20tuvo%20produccion%203x07%20R%20%28220517%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Este%20episodio%20no%20tuvo%20produccion%203x07%20R%20%28220517%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x06",
@@ -385,7 +681,8 @@
     "fecha": "2017-05-15",
     "duracion": "49:24",
     "descripcion": "En esta emisión: - Llamamos a Vélez, y consultamos por Cubero. - Repasamos la fecha de los clásicos. - Buscamos en el Tinder Político algún match para los pibes. - Estereotipos del hincha de Boca y del hincha de River.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Velez%2C%20telefono%203x06%20R%28150517%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Velez%2C%20telefono%203x06%20R%28150517%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x05",
@@ -394,7 +691,8 @@
     "fecha": "2017-05-08",
     "duracion": "41:57",
     "descripcion": "Con el objetivo de sacar a la luz contradicciones de la clase política y la sociedad misma mediante la ironía y el humor negro. No todo lo que te contemos acá será cierto, y no todo lo que escuches en los grandes medios es real. Señoras y señores, si tienen huevos... Vengan De a Uno.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Tinder%20estereotipos%20y%20polemica%20en%20el%20bar%203x05%20R%20%28080517%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Tinder%20estereotipos%20y%20polemica%20en%20el%20bar%203x05%20R%20%28080517%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x03",
@@ -403,7 +701,8 @@
     "fecha": "2017-04-17",
     "duracion": "52:07",
     "descripcion": "+ Las canciones de Mauro Lecornel. + La pelea de Shakira y Antonella. + ¿Qué pasó en semana santa? Te lo contamos acá.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20Mona%20%26%20La%20semana%20santa%203x03%20R%20%28170417%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20Mona%20%26%20La%20semana%20santa%203x03%20R%20%28170417%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x02",
@@ -412,7 +711,8 @@
     "fecha": "2017-04-10",
     "duracion": "43:31",
     "descripcion": "+ Toda la actualidad de la AFA y los cambios de DT. + La opinión especializada de la calle. + Toda la verdad sobre el Fiscal Nisman y su misteriosa muerte.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20AFA%20%26%20el%20Fiscal%203x02%20R%20%28100417%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/La%20AFA%20%26%20el%20Fiscal%203x02%20R%20%28100417%29.mp3",
+    "temporada": 3
   },
   {
     "id": "ep-3x01",
@@ -421,7 +721,8 @@
     "fecha": "2017-04-03",
     "duracion": "46:24",
     "descripcion": "Primer programa del año, donde presentamos la situación actual del país. + Características del presidente. + La opinión especializada de la calle. + La opinión de la gente en las redes sociales. + Y además elegimos al soldado perfecto para este nuevo mundo que nos rodea.",
-    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Macrismo%20Magico%203x01R%20%28030417%29.mp3"
+    "audioUrl": "https://archive.org/download/ecuador-v-argentina-fight-3x-16-101017/Macrismo%20Magico%203x01R%20%28030417%29.mp3",
+    "temporada": 3
   }
 ]
   </script>

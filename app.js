@@ -20,7 +20,8 @@
     currentEpisode: null,
     isPlaying: false,
     isBuffering: false,
-    sortOrder: 'desc', // 'desc' (más recientes) | 'asc' (más antiguos)
+    sortOrder: 'asc', // 'asc' (más antiguos por defecto) | 'desc' (más recientes)
+    selectedSeason: '8', // Temporada seleccionada ('8', '3', 'all')
     searchQuery: '',
     isScrubbing: false,
     lastSavedTime: 0
@@ -36,6 +37,7 @@
     // Búsqueda y Filtros
     dom.searchInput = document.getElementById('search-input');
     dom.searchClearBtn = document.getElementById('search-clear-btn');
+    dom.seasonSelect = document.getElementById('season-select');
     dom.sortToggleBtn = document.getElementById('sort-toggle-btn');
     dom.sortLabel = document.getElementById('sort-label');
     dom.episodesCount = document.getElementById('episodes-count');
@@ -70,6 +72,12 @@
 
     // Notificaciones
     dom.toastContainer = document.getElementById('toast-container');
+
+    // Pestañas de Navegación
+    dom.tabBtnEpisodios = document.getElementById('tab-btn-episodios');
+    dom.tabBtnAbout = document.getElementById('tab-btn-about');
+    dom.viewEpisodios = document.getElementById('view-episodios');
+    dom.viewAbout = document.getElementById('view-about');
   }
 
   /* ==========================================================================
@@ -203,17 +211,33 @@
   }
 
   /**
-   * Aplica filtros de búsqueda y orden
+   * Obtiene el número de temporada de un episodio como string
+   */
+  function getEpisodeSeason(ep) {
+    if (!ep) return '';
+    if (ep.temporada !== undefined && ep.temporada !== null) {
+      return String(ep.temporada);
+    }
+    const parts = String(ep.numero || '').toLowerCase().split('x');
+    return parts.length > 1 ? parts[0].trim() : '';
+  }
+
+  /**
+   * Aplica filtros de temporada, búsqueda y orden
    */
   function applyFilters() {
     const query = normalizeText(state.searchQuery.trim());
 
-    // Filtrar por título o descripción
+    // Filtrar por temporada y luego por título, descripción o número
     state.filteredEpisodes = state.episodes.filter((ep) => {
+      if (state.selectedSeason !== 'all' && getEpisodeSeason(ep) !== state.selectedSeason) {
+        return false;
+      }
       if (!query) return true;
       const titleMatch = normalizeText(ep.titulo).includes(query);
       const descMatch = normalizeText(ep.descripcion).includes(query);
-      return titleMatch || descMatch;
+      const numMatch = normalizeText(ep.numero).includes(query);
+      return titleMatch || descMatch || numMatch;
     });
 
     // Ordenar por fecha o número de episodio de forma natural
@@ -331,18 +355,20 @@
    * Actualiza el contador de episodios mostrados
    */
   function updateEpisodesCount() {
-    const total = state.episodes.length;
+    const seasonTotal = state.episodes.filter((ep) =>
+      state.selectedSeason === 'all' || getEpisodeSeason(ep) === state.selectedSeason
+    ).length;
     const current = state.filteredEpisodes.length;
 
-    if (total === 0) {
+    if (seasonTotal === 0) {
       dom.episodesCount.textContent = '0 episodios';
       return;
     }
 
     if (state.searchQuery.trim()) {
-      dom.episodesCount.textContent = `Mostrando ${current} de ${total} episodios`;
+      dom.episodesCount.textContent = `Mostrando ${current} de ${seasonTotal} episodios`;
     } else {
-      dom.episodesCount.textContent = `${total} episodio${total > 1 ? 's' : ''}`;
+      dom.episodesCount.textContent = `${seasonTotal} episodio${seasonTotal > 1 ? 's' : ''}`;
     }
   }
 
@@ -550,13 +576,14 @@
   }
 
   function playAdjacentEpisode(direction) {
-    if (!state.currentEpisode || state.episodes.length === 0) return;
-    const currentIndex = state.episodes.findIndex((ep) => ep.id === state.currentEpisode.id);
+    const pool = state.filteredEpisodes.length > 0 ? state.filteredEpisodes : state.episodes;
+    if (!state.currentEpisode || pool.length === 0) return;
+    const currentIndex = pool.findIndex((ep) => ep.id === state.currentEpisode.id);
     if (currentIndex === -1) return;
 
     const nextIndex = currentIndex + direction;
-    if (nextIndex >= 0 && nextIndex < state.episodes.length) {
-      selectEpisode(state.episodes[nextIndex], true);
+    if (nextIndex >= 0 && nextIndex < pool.length) {
+      selectEpisode(pool[nextIndex], true);
     }
   }
 
@@ -602,6 +629,14 @@
       );
 
       if (targetEp) {
+        // Sincronizar selector de temporada con el episodio compartido
+        const epSeason = getEpisodeSeason(targetEp);
+        if (epSeason && state.selectedSeason !== 'all' && state.selectedSeason !== epSeason) {
+          state.selectedSeason = epSeason;
+          if (dom.seasonSelect) dom.seasonSelect.value = epSeason;
+          applyFilters();
+        }
+
         // Cargar en el reproductor (listo para reproducir al click del usuario)
         selectEpisode(targetEp, false);
         showToast(`Cargado Episodio ${targetEp.numero}: ${targetEp.titulo}`);
@@ -625,6 +660,12 @@
         if (saved && saved.episodeId) {
           const savedEp = state.episodes.find((ep) => ep.id === saved.episodeId);
           if (savedEp) {
+            const savedSeason = getEpisodeSeason(savedEp);
+            if (savedSeason && state.selectedSeason !== 'all' && state.selectedSeason !== savedSeason) {
+              state.selectedSeason = savedSeason;
+              if (dom.seasonSelect) dom.seasonSelect.value = savedSeason;
+              applyFilters();
+            }
             const startAt = saved.time || 0;
             selectEpisode(savedEp, false, startAt);
             if (startAt > 5) {
@@ -837,12 +878,66 @@
       applyFilters();
     });
 
+    // Selector de Temporada
+    if (dom.seasonSelect) {
+      dom.seasonSelect.addEventListener('change', (e) => {
+        state.selectedSeason = e.target.value;
+        applyFilters();
+      });
+    }
+
     // Toggle Ordenamiento
     dom.sortToggleBtn.addEventListener('click', () => {
       state.sortOrder = state.sortOrder === 'desc' ? 'asc' : 'desc';
       dom.sortLabel.textContent = state.sortOrder === 'desc' ? 'Más recientes' : 'Más antiguos';
       applyFilters();
     });
+
+    // Navegación por Pestañas (Episodios / Quiénes somos)
+    function switchTab(tabName) {
+      const isAbout = tabName === 'about' || tabName === 'quienes-somos';
+
+      if (dom.tabBtnEpisodios && dom.tabBtnAbout) {
+        dom.tabBtnEpisodios.classList.toggle('is-active', !isAbout);
+        dom.tabBtnEpisodios.setAttribute('aria-selected', !isAbout ? 'true' : 'false');
+
+        dom.tabBtnAbout.classList.toggle('is-active', isAbout);
+        dom.tabBtnAbout.setAttribute('aria-selected', isAbout ? 'true' : 'false');
+      }
+
+      if (dom.viewEpisodios && dom.viewAbout) {
+        dom.viewEpisodios.classList.toggle('hidden', isAbout);
+        dom.viewAbout.classList.toggle('hidden', !isAbout);
+      }
+    }
+
+    if (dom.tabBtnEpisodios) {
+      dom.tabBtnEpisodios.addEventListener('click', () => {
+        window.location.hash = 'episodios';
+        switchTab('episodios');
+      });
+    }
+
+    if (dom.tabBtnAbout) {
+      dom.tabBtnAbout.addEventListener('click', () => {
+        window.location.hash = 'quienes-somos';
+        switchTab('about');
+      });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash === 'quienes-somos' || hash === 'about') {
+        switchTab('about');
+      } else if (hash === 'episodios') {
+        switchTab('episodios');
+      }
+    });
+
+    // Detectar hash al cargar la página
+    if (window.location.hash === '#quienes-somos' || window.location.hash === '#about') {
+      switchTab('about');
+    }
 
     // Atajos de Teclado Accesibles (Accesibilidad Global)
     window.addEventListener('keydown', (e) => {
@@ -871,6 +966,9 @@
   // Inicialización de la aplicación
   function init() {
     initDom();
+    if (dom.seasonSelect && dom.seasonSelect.value) {
+      state.selectedSeason = dom.seasonSelect.value;
+    }
     setupEventListeners();
     loadEpisodes();
   }
